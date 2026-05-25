@@ -1,0 +1,294 @@
+/* WhatsApp Web 移动端适配样式 */
+
+/* 根元素设置 */
+:root {
+    --app-height: 100vh;
+    --viewport-height: 100vh;
+    --font-size: 16px;
+}
+
+/* 强制设置 viewport 防止缩放 */
+@viewport {
+    width: device-width;
+    initial-scale: 1.0;
+    maximum-scale: 1.0;
+    user-scalable: no;
+}
+
+/* 全局防缩放设置 */
+* {
+    -webkit-text-size-adjust: 100% !important;
+    -ms-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+}
+
+html, body {
+    height: var(--app-height, 100vh) !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#app {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+/* 修复输入框导致的宽度问题 */
+input, textarea, [contenteditable="true"] {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Lexical 编辑器 - 防止宽度撑开 */
+[data-lexical-editor="true"] {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+/* 防止输入框聚焦时页面滚动 */
+html {
+    scroll-behavior: auto !important;
+}
+
+/* 禁用所有触摸滚动 */
+body {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: auto !important;
+    overscroll-behavior: none !important;
+}
+
+/* 允许聊天内容区域内部滚动 */
+#main,
+#pane-side,
+.copyable-area {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+}
+
+/* 聊天列表面板 - 默认全屏显示 */
+#app > div > div > div.x10fiusa {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: var(--app-height, 100vh) !important;
+    z-index: 100 !important;
+}
+
+/* 聊天列表内部容器 */
+#pane-side {
+    width: 100% !important;
+}
+
+/* 2. Split Container */
+.two, [class*="two"] {
+    display: flex !important;
+    width: 100vw !important;
+    height: 100% !important;
+    min-width: 0 !important;
+}
+
+/* 4. List Mode */
+.two > div:first-of-type,
+div[class*="x10fiusa"] {
+    display: flex !important;
+    width: calc(100vw - 64px) !important;
+    flex: 0 0 calc(100vw - 64px) !important;
+    max-width: calc(100vw - 64px) !important;
+    min-width: calc(100vw - 64px) !important;
+    border-right: none !important;
+    border-left: none !important;
+}
+
+/* 聊天内容区域 - 默认隐藏 */
+.mobile-chat-wrapper {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: auto !important;
+    z-index: 200 !important;
+    display: none !important;
+}
+
+/* 聊天内容区域激活状态 - 显示并覆盖 */
+.mobile-chat-wrapper.chat-active {
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 300 !important;
+}
+
+/* 聊天内容区域激活状态 - 显示并覆盖 */
+.mobile-chat-wrapper.chat-active > div:nth-child(1) {
+    width: 100% !important;
+}
+
+[data-testid="drawer-middle"].drawer-middle-elevated {
+    position: relative !important;
+    z-index: 9999 !important;
+    margin-left: -100vw;
+}
+
+body:has([role="dialog"]) [data-testid="drawer-middle"].drawer-middle-elevated,
+body:has([aria-modal="true"]) [data-testid="drawer-middle"].drawer-middle-elevated {
+    z-index: 50 !important;
+}
+
+/* 隐藏图片按钮 */
+#app .two > header > div > div:last-child > div > div:first-child {
+    display: none !important;
+}
+
+/* 聊天内容 header 调整，给返回按钮留空间 */
+#main header {
+    padding-left: 50px !important;
+    position: relative !important;
+}
+
+/* 返回按钮样式 */
+#mobile-back-btn {
+    position: absolute !important;
+    left: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1000 !important;
+}
+
+#mobile-back-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+#mobile-back-btn svg {
+    width: 24px !important;
+    height: 24px !important;
+    fill: #2a2929 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    #mobile-back-btn svg {
+        fill: #ffffff !important;
+    }
+}
+
+#app .copyable-area > div {
+    min-width:90%;
+}
+
+#app .copyable-area > div > div {
+    width: 100%;
+}
+
+/* 登录页 */
+.app-wrapper-web > div:nth-child(4){
+    min-width: 100% !important;
+    background-color: #fff;
+    padding: 0;
+}
+
+.app-wrapper-web .x91od0.x91od0{
+    width: 100% !important;
+}
+
+.app-wrapper-web > div:nth-child(4) > div:nth-child(1){
+    display: none !important;
+}
+
+.app-wrapper-web > div:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1){
+    border: none;
+    background-color: transparent;
+    box-sizing: border-box;
+}
+
+/* 输入框防缩放强化规则 */
+input, textarea, [contenteditable="true"], [data-lexical-editor="true"] {
+    font-size: var(--font-size, 16px) !important;
+    line-height: 1.4 !important;
+}
+
+/* 输入框焦点状态防缩放 */
+input:focus, textarea:focus, [contenteditable="true"]:focus, [data-lexical-editor="true"]:focus {
+    font-size: var(--font-size, 16px) !important;
+    outline: none !important;
+}
+
+/* 移除可能触发缩放的属性 */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea {
+    font-size: var(--font-size, 16px) !important;
+}
+
+/* 聊天输入区域固定在底部 */
+#main footer,
+#main > div:last-child {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: inherit !important;
+    z-index: 10 !important;
+}
+
+/* 消息列表区域可滚动 */
+#main .copyable-area {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+#expressions-panel-container > span > div{
+    width: 90%;
+    left: 5%!important;
+}
+
+/* 强制所有元素不处理 hover */
+@media (hover: none) {
+    * {
+        /* 防止 iOS 上的点击高亮，有时这会干扰点击判定 */
+        -webkit-tap-highlight-color: transparent; 
+    }
+}
+
+/* 针对侧边栏列表区域 */
+#pane-side [role="row"] {
+    cursor: pointer !important; /* 强制显示手型，有时能辅助浏览器判定 */
+    touch-action: manipulation; /* 优化触摸操作，禁用双击缩放 */
+}
+
+
+@media screen and (max-width: 748px) {
+    .x10fiusa {
+        min-width: 85%!important;
+        flex-basis: 85%;
+
+        
+    }
+}
+
+[data-testid="drawer-right"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+[data-testid="conversation-panel-messages"] {
+    .focusable-list-item {
+        margin-left:-20px;
+    }
+}
